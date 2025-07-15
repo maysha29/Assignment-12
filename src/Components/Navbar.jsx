@@ -40,48 +40,57 @@ const Navbar = () => {
         </div>
 
         {/* Navbar End */}
-        <div className="navbar-end space-x-2 relative">
-          {user ? (
-            <div className="relative">
-              <img
-                onClick={() => setDropdownOpen(!dropdownOpen)}
-                src={user?.photoURL || "/user.png"}
-                alt="User"
-                className="w-10 h-10 rounded-full border-2 border-[#D4A373] cursor-pointer"
-                title={user?.displayName}
-              />
+       <div className="navbar-end space-x-2 relative">
+  {user ? (
+    <div className="relative">
+      <img
+        onClick={() => setDropdownOpen(!dropdownOpen)}
+        src={user?.photoURL || "/user.png"}
+        alt="User"
+        className="w-10 h-10 rounded-full border-2 border-[#D4A373] cursor-pointer"
+        title={user?.displayName}
+      />
 
-              {dropdownOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-white text-black rounded shadow z-50">
-                  <div className="px-4 py-2 font-semibold border-b">{user?.displayName}</div>
-                  <Link
-                    to="/dashboard"
-                    className="block px-4 py-2 hover:bg-[#f0e6e6]"
-                    onClick={() => setDropdownOpen(false)}
-                  >
-                    Dashboard
-                  </Link>
-                  <button
-                    onClick={() => {
-                      handleLogout();
-                      setDropdownOpen(false);
-                    }}
-                    className="w-full text-left px-4 py-2 hover:bg-[#f0e6e6]"
-                  >
-                    Logout
-                  </button>
-                </div>
-              )}
-            </div>
-          ) : (
-            <Link
-              to="/login"
-              className="btn border border-[#112A46] text-[#112A46] hover:text-white hover:border-white bg-transparent"
-            >
-              Sign In
-            </Link>
-          )}
+      {dropdownOpen && (
+        <div className="absolute right-0 mt-2 w-48 bg-white text-black rounded shadow z-50">
+          <div className="px-4 py-2 font-semibold border-b">{user?.displayName}</div>
+          <Link
+            to="/dashboard"
+            className="block px-4 py-2 hover:bg-[#f0e6e6]"
+            onClick={() => setDropdownOpen(false)}
+          >
+            Dashboard
+          </Link>
+          <button
+            onClick={() => {
+              handleLogout();
+              setDropdownOpen(false);
+            }}
+            className="w-full text-left px-4 py-2 hover:bg-[#f0e6e6]"
+          >
+            Logout
+          </button>
         </div>
+      )}
+    </div>
+  ) : (
+    <div className="flex gap-2">
+      <Link
+        to="/login"
+        className="btn border border-[#112A46] text-[#112A46] hover:text-white hover:border-white bg-transparent"
+      >
+        Log In
+      </Link>
+      <Link
+        to="/signup"
+        className="btn border border-[#112A46] text-[#112A46] hover:text-white hover:border-white bg-transparent"
+      >
+        Sign Up
+      </Link>
+    </div>
+  )}
+</div>
+
       </div>
     </div>
   );

@@ -51,7 +51,6 @@ const PartnersMarquee = () => {
               alt={partner.name}
               className="h-28 w-auto object-contain mb-2"
             />
-            <p></p>
           </div>
         ))}
       </Marquee>
