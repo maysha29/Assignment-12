@@ -52,95 +52,93 @@ const SignUp = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#1A1A2E] px-4 pt-10">
-  <div className="w-full max-w-4xl bg-[#0F3460] rounded-3xl shadow-lg flex flex-col md:flex-row overflow-hidden text-white">
-    
-    {/* Left Side */}
-    <div className="w-full md:w-1/2 bg-[#16213E] p-6 md:p-8 flex flex-col justify-center items-center">
-      <Lottie animationData={SignUpLottie} loop={true}></Lottie>
-        <p className="text-xl sm:text-xl md:text-2xl font-bold text-center mt-4">
-  Create your <span className="text-[#D4A373]">
-    <Typewriter
-      words={['EduVerse']}
-      loop={0}
-      cursor
-      cursorStyle="_"
-      typeSpeed={80}
-      deleteSpeed={50}
-      delaySpeed={1000}
-    />
-  </span> account and start your learning journey.
-</p>
-    </div>
+    <div className="min-h-screen flex items-center justify-center px-4 pt-10">
+      <div className="w-full max-w-4xl bg-white rounded-3xl shadow-lg flex flex-col md:flex-row overflow-hidden text-[#112A46]">
+        
+        {/* Left Side */}
+        <div className="w-full md:w-1/2 bg-[#b8d8f7] p-6 md:p-8 flex flex-col justify-center items-center">
+          <Lottie animationData={SignUpLottie} loop={true}></Lottie>
+          <p className="text-xl sm:text-xl md:text-2xl font-bold text-center mt-4">
+            Create your <span className="text-[#112A46]">
+              <Typewriter
+                words={['EduVerse']}
+                loop={0}
+                cursor
+                cursorStyle="_"
+                typeSpeed={80}
+                deleteSpeed={50}
+                delaySpeed={1000}
+              />
+            </span> account and start your learning journey.
+          </p>
+        </div>
 
-    {/* Right Side */}
-    <div className="w-full md:w-1/2 p-6 md:p-10">
-      <div className="mb-6">
-        <span className="text-lg font-semibold">Hello there!</span>
-        <h2 className="text-3xl sm:text-4xl font-bold mt-2">Create your account</h2>
+        {/* Right Side */}
+        <div className="w-full md:w-1/2 bg-[#f5eeea] p-6 md:p-10">
+          <div className="mb-6">
+            <span className="text-lg font-semibold">Hello there!</span>
+            <h2 className="text-3xl sm:text-4xl font-bold mt-2">Create your account</h2>
+          </div>
+          <form className="space-y-6" onSubmit={handleSubmit}>
+            <div>
+              <label htmlFor="name" className="block mb-1 font-medium text-lg">Name</label>
+              <input
+                type="text"
+                name="name"
+                placeholder="Enter your name"
+                className="w-full bg-transparent border border-[#112A46] rounded-md px-4 py-3 text-[#112A46] text-lg focus:outline-none focus:ring-2"
+              />
+            </div>
+            <div>
+              <label htmlFor="email" className="block mb-1 font-medium text-lg">Email</label>
+              <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                className="w-full bg-transparent border border-[#112A46] rounded-md px-4 py-3 text-[#112A46] text-lg focus:outline-none focus:ring-2"
+              />
+            </div>
+            <div>
+              <label htmlFor="photo" className="block mb-1 font-medium text-lg">Photo URL</label>
+              <input
+                type="text"
+                name="photo"
+                placeholder="Paste profile photo URL"
+                className="w-full bg-transparent border border-[#112A46] rounded-md px-4 py-3 text-[#112A46] text-lg focus:outline-none focus:ring-2"
+              />
+            </div>
+            <div>
+              <label htmlFor="password" className="block mb-1 font-medium text-lg">Password</label>
+              <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                className="w-full bg-transparent border border-[#112A46] rounded-md px-4 py-3 text-[#112A46] text-lg focus:outline-none focus:ring-2"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full bg-[#112A46] text-white text-lg font-semibold py-3 rounded-md hover:bg-[#0e1d30] transition"
+            >
+              Sign Up
+            </button>
+          </form>
+
+          <button
+            onClick={handleGoogleSignIn}
+            className="mt-4 w-full bg-[#ACC8E5] text-[#112A46] text-lg py-3 rounded-md hover:bg-[#cfe1f3] transition"
+          >
+            Sign Up with Google
+          </button>
+
+          <div className="mt-6 flex flex-col sm:flex-row justify-between font-medium text-base">
+            <Link to="/login" className="hover:underline text-[#112A46]">Already have an account?</Link>
+            <a href="#" className="hover:underline text-[#112A46]">Need help?</a>
+          </div>
+        </div>
       </div>
-
-      <form className="space-y-6" onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="name" className="block mb-1 text-lg">Name</label>
-          <input
-            type="text"
-            name="name"
-            placeholder="Enter your name"
-            className="w-full bg-transparent border border-white rounded-md px-4 py-3 text-white text-lg focus:outline-none focus:ring-2"
-          />
-        </div>
-        <div>
-          <label htmlFor="email" className="block mb-1 text-lg">Email</label>
-          <input
-            type="email"
-            name="email"
-            placeholder="Enter your email"
-            className="w-full bg-transparent border border-white rounded-md px-4 py-3 text-white text-lg focus:outline-none focus:ring-2"
-          />
-        </div>
-        <div>
-          <label htmlFor="photo" className="block mb-1 text-lg">Photo URL</label>
-          <input
-            type="text"
-            name="photo"
-            placeholder="Paste profile photo URL"
-            className="w-full bg-transparent border border-white rounded-md px-4 py-3 text-white text-lg focus:outline-none focus:ring-2"
-          />
-        </div>
-        <div>
-          <label htmlFor="password" className="block mb-1 text-lg">Password</label>
-          <input
-            type="password"
-            name="password"
-            placeholder="Enter your password"
-            className="w-full bg-transparent border border-white rounded-md px-4 py-3 text-white text-lg focus:outline-none focus:ring-2"
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="w-full bg-[#D4A373] text-[#1A1A2E] text-lg font-semibold py-3 rounded-md hover:text-white hover:bg-[#e2b489] transition"
-        >
-          Sign Up
-        </button>
-      </form>
-
-      <button
-        onClick={handleGoogleSignIn}
-        className="mt-4 w-full bg-white text-[#1A1A2E] text-lg py-3 rounded-md hover:bg-gray-100 transition"
-      >
-        Sign Up with Google
-      </button>
-
-      <div className="mt-6 flex flex-col sm:flex-row justify-between text-base">
-        <Link to="/login" className="hover:underline text-white">Already have an account?</Link>
-        <a href="#" className="hover:underline text-white">Need help?</a>
-      </div>
     </div>
-  </div>
-</div>
-
   );
 };
 

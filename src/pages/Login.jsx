@@ -34,17 +34,17 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#1A1A2E] px-4 pt-10">
-      <div className="w-full max-w-4xl bg-[#0F3460] rounded-3xl shadow-lg flex flex-col md:flex-row overflow-hidden text-white">
+    <div className="min-h-screen flex items-center justify-center px-4 pt-10">
+      <div className="w-full max-w-4xl bg-white rounded-3xl shadow-lg flex flex-col md:flex-row overflow-hidden text-[#112A46]">
         {/* Left Side - Illustration */}
-        <div className="w-full md:w-1/2 bg-[#16213E] p-6 sm:p-8 flex flex-col justify-center items-center">
+        <div className="w-full md:w-1/2 bg-[#b9d3ec] p-6 sm:p-8 flex flex-col justify-center items-center">
           <div className="mb-4 text-center">
             <Lottie animationData={loginLottie} loop={true}></Lottie>
             <p className="text-lg sm:text-2xl font-bold text-center">
               Welcome back to{" "}
-              <span className="text-[#D4A373]">
+              <span className="text-[#112A46]">
                 <Typewriter
-                  words={["Vista Haven"]}
+                  words={["EduVerse"]}
                   loop={0}
                   cursor
                   cursorStyle="_"
@@ -53,13 +53,13 @@ const LoginPage = () => {
                   delaySpeed={1000}
                 />
               </span>{" "}
-              your next perfect stay is waiting
+              — your journey continues!
             </p>
           </div>
         </div>
 
         {/* Right Side - Login Form */}
-        <div className="w-full md:w-1/2 p-6 sm:p-10">
+        <div className="w-full md:w-1/2 bg-[#f5eeea] p-6 sm:p-10">
           <div className="mb-6">
             <span className="text-lg sm:text-2xl font-semibold">
               Welcome back
@@ -71,32 +71,32 @@ const LoginPage = () => {
 
           <form className="space-y-5" onSubmit={handleLogin}>
             <div>
-              <label className="block mb-1 text-base sm:text-lg">Email</label>
+              <label className="block mb-1 text-base font-medium sm:text-lg">Email</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-transparent border border-white rounded-md px-4 py-2 text-white text-base sm:text-lg focus:outline-none focus:ring-2"
+                className="w-full bg-transparent border border-[#112A46] rounded-md px-4 py-2 text-[#112A46] text-base sm:text-lg focus:outline-none focus:ring-2"
                 placeholder="Enter email"
                 required
               />
             </div>
             <div>
-              <label className="block mb-1 text-base sm:text-lg">
+              <label className="block mb-1 text-base  font-medium sm:text-lg">
                 Password
               </label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-transparent border border-white rounded-md px-4 py-2 text-white text-base sm:text-lg focus:outline-none focus:ring-2"
+                className="w-full bg-transparent border border-[#112A46] rounded-md px-4 py-2 text-[#112A46] text-base sm:text-lg focus:outline-none focus:ring-2"
                 placeholder="Enter password"
                 required
               />
             </div>
             <button
               type="submit"
-              className="w-full bg-[#D4A373] text-[#1A1A2E] font-semibold text-lg py-2 rounded-md  hover:text-white hover:bg-[#e2b489] transition"
+              className="w-full bg-[#112A46] text-white font-semibold text-lg py-2 rounded-md hover:bg-[#0e1d30] transition"
             >
               Login
             </button>
@@ -104,16 +104,16 @@ const LoginPage = () => {
 
           <button
             onClick={handleGoogleLogin}
-            className="w-full mt-4 bg-white text-[#1A1A2E] font-semibold text-lg py-2 rounded-md hover:bg-gray-100 transition"
+            className="w-full mt-4 bg-[#ACC8E5] text-[#112A46] font-semibold text-lg py-2 rounded-md hover:bg-[#cfe1f3] transition"
           >
             Login with Google
           </button>
 
-          <div className="mt-4 flex flex-col sm:flex-row justify-between text-base space-y-2 sm:space-y-0">
-            <Link to="/signup" className="hover:underline text-white">
+          <div className="mt-4 flex flex-col sm:flex-row justify-between text-base space-y-2 font-medium sm:space-y-0">
+            <Link to="/signup" className="hover:underline text-[#112A46]">
               Create Account
             </Link>
-            <a href="#" className="hover:underline text-white">
+            <a href="#" className="hover:underline text-[#112A46]">
               Forgot Password?
             </a>
           </div>
