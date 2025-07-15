@@ -49,9 +49,8 @@ const PartnersMarquee = () => {
             <img
               src={partner.logo}
               alt={partner.name}
-              className="h-20 w-auto object-contain mb-2"
+              className="h-28 w-auto object-contain mb-2"
             />
-            <p className="text-sm text-gray-600">{partner.name}</p>
           </div>
         ))}
       </Marquee>
