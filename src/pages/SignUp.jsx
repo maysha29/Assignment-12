@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import Swal from 'sweetalert2';
 import { auth, googleProvider } from '../firebase/firebase.config';
 import { Typewriter } from 'react-simple-typewriter';
@@ -8,6 +8,25 @@ import SignUpLottie from '../assets/lotties/SignUp.json'
 import { createUserWithEmailAndPassword, updateProfile, signInWithPopup } from 'firebase/auth';
 
 const SignUp = () => {
+  const navigate = useNavigate();
+
+  // ✅ JWT Token fetch function
+  const getJWTToken = (email) => {
+    fetch("http://localhost:3000/jwt", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email }),
+    })
+      .then(res => res.json())
+      .then(data => {
+        localStorage.setItem("access-token", data.token);
+      })
+      .catch(error => {
+        console.error("JWT Error:", error);
+      });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -36,7 +55,12 @@ const SignUp = () => {
         displayName: name,
         photoURL: photo
       });
+
+      // ✅ JWT token fetch
+      getJWTToken(userCredential.user.email);
+
       Swal.fire({ icon: 'success', title: 'Success!', text: 'Account created successfully!' });
+      navigate("/"); // optional
     } catch (error) {
       Swal.fire({ icon: 'error', title: 'Registration Failed', text: error.message });
     }
@@ -44,8 +68,13 @@ const SignUp = () => {
 
   const handleGoogleSignIn = async () => {
     try {
-      await signInWithPopup(auth, googleProvider);
+      const result = await signInWithPopup(auth, googleProvider);
+
+      // ✅ JWT token fetch
+      getJWTToken(result.user.email);
+
       Swal.fire({ icon: 'success', title: 'Signed in with Google!' });
+      navigate("/"); // optional
     } catch (error) {
       Swal.fire({ icon: 'error', title: 'Google Sign-In Failed', text: error.message });
     }

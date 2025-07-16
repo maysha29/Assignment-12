@@ -12,10 +12,33 @@ const LoginPage = () => {
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
+  // ✅ JWT Token fetch function
+  const getJWTToken = (email) => {
+    fetch("http://localhost:3000/jwt", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        localStorage.setItem("access-token", data.token);
+      })
+      .catch((error) => {
+        console.error("JWT Error:", error);
+      });
+  };
+
+ 
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const result = await signInWithEmailAndPassword(auth, email, password);
+      const user = result.user;
+
+      getJWTToken(user.email); 
+
       Swal.fire("Success", "Logged in successfully!", "success");
       navigate("/");
     } catch (error) {
@@ -23,9 +46,14 @@ const LoginPage = () => {
     }
   };
 
+
   const handleGoogleLogin = async () => {
     try {
-      await signInWithPopup(auth, googleProvider);
+      const result = await signInWithPopup(auth, googleProvider);
+      const user = result.user;
+
+      getJWTToken(user.email);
+
       Swal.fire("Success", "Logged in with Google!", "success");
       navigate("/");
     } catch (error) {
@@ -36,6 +64,7 @@ const LoginPage = () => {
   return (
     <div className="min-h-screen flex items-center justify-center px-4 pt-10">
       <div className="w-full max-w-4xl bg-white rounded-3xl shadow-lg flex flex-col md:flex-row overflow-hidden text-[#112A46]">
+        
         {/* Left Side - Illustration */}
         <div className="w-full md:w-1/2 bg-[#b9d3ec] p-6 sm:p-8 flex flex-col justify-center items-center">
           <div className="mb-4 text-center">
@@ -71,7 +100,9 @@ const LoginPage = () => {
 
           <form className="space-y-5" onSubmit={handleLogin}>
             <div>
-              <label className="block mb-1 text-base font-medium sm:text-lg">Email</label>
+              <label className="block mb-1 text-base font-medium sm:text-lg">
+                Email
+              </label>
               <input
                 type="email"
                 value={email}
@@ -82,7 +113,7 @@ const LoginPage = () => {
               />
             </div>
             <div>
-              <label className="block mb-1 text-base  font-medium sm:text-lg">
+              <label className="block mb-1 text-base font-medium sm:text-lg">
                 Password
               </label>
               <input
