@@ -14,7 +14,7 @@ const Navbar = () => {
   };
 
   return (
-    <div className="bg-[#ACC8E5] text-[#112A46] shadow-md">
+    <div className="bg-[#91b8e2] text-[#112A46] shadow-md">
       <div className="navbar container mx-auto px-4">
         {/* Navbar Start */}
         <div className="navbar-start">

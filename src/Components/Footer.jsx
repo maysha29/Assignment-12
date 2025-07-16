@@ -9,7 +9,7 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="bg-[#ACC8E5] text-[#112A46] px-6 md:px-20 py-14">
+    <footer className="bg-[#91b8e2] text-[#112A46] px-6 md:px-20 py-14">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-10 text-sm">
         {/* Branding Section with Navbar Logo */}
         <div>
