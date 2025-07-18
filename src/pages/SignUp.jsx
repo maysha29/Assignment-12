@@ -10,7 +10,7 @@ import { createUserWithEmailAndPassword, updateProfile, signInWithPopup } from '
 const SignUp = () => {
   const navigate = useNavigate();
 
-  // ✅ JWT Token fetch function
+  //  JWT Token fetch function
   const getJWTToken = (email) => {
     fetch("http://localhost:3000/jwt", {
       method: "POST",
@@ -25,6 +25,22 @@ const SignUp = () => {
       })
       .catch(error => {
         console.error("JWT Error:", error);
+      });
+  };
+
+  // Save user to MongoDB
+  const saveUserToDB = (name, email, photo) => {
+    fetch("http://localhost:3000/users", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, photo }),
+    })
+      .then(res => res.json())
+      .then(() => {
+        console.log("User saved to DB");
+      })
+      .catch(err => {
+        console.error("DB save error:", err);
       });
   };
 
@@ -53,14 +69,17 @@ const SignUp = () => {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(userCredential.user, {
         displayName: name,
-        photoURL: photo
+        photoURL: photo,
       });
 
-      // ✅ JWT token fetch
-      getJWTToken(userCredential.user.email);
+      // Save to MongoDB
+      saveUserToDB(name, email, photo);
+
+      // Get JWT
+      getJWTToken(email);
 
       Swal.fire({ icon: 'success', title: 'Success!', text: 'Account created successfully!' });
-      navigate("/"); // optional
+      navigate("/");
     } catch (error) {
       Swal.fire({ icon: 'error', title: 'Registration Failed', text: error.message });
     }
@@ -69,12 +88,16 @@ const SignUp = () => {
   const handleGoogleSignIn = async () => {
     try {
       const result = await signInWithPopup(auth, googleProvider);
+      const user = result.user;
 
-      // ✅ JWT token fetch
-      getJWTToken(result.user.email);
+      // Save to MongoDB
+      saveUserToDB(user.displayName, user.email, user.photoURL);
+
+      // Get JWT
+      getJWTToken(user.email);
 
       Swal.fire({ icon: 'success', title: 'Signed in with Google!' });
-      navigate("/"); // optional
+      navigate("/");
     } catch (error) {
       Swal.fire({ icon: 'error', title: 'Google Sign-In Failed', text: error.message });
     }
