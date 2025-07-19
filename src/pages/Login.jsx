@@ -13,7 +13,7 @@ const LoginPage = () => {
   const navigate = useNavigate();
 
   
-  // ✅ JWT Token fetch function
+  // JWT Token fetch function
   const getJWTToken = (email) => {
     fetch("http://localhost:3000/jwt", {
       method: "POST",

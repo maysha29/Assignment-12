@@ -3,7 +3,7 @@ import React from "react";
 import { Outlet, NavLink } from "react-router";
 import useAuth from "../hooks/UseAuth";
 
-const DashboardLayout = () => {
+const DashLayout = () => {
   const { user } = useAuth();
 
   return (
@@ -54,4 +54,4 @@ const DashboardLayout = () => {
   );
 };
 
-export default DashboardLayout;
+export default DashLayout;
