@@ -98,7 +98,7 @@ const handleGoogleLogin = async () => {
                   delaySpeed={1000}
                 />
               </span>{" "}
-              — your journey continues!
+              — your journey continues!!
             </p>
           </div>
         </div>
