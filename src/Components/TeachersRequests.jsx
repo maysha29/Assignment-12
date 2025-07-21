@@ -4,10 +4,16 @@ import axios from "axios";
 import { toast } from "react-hot-toast";
 
 const TeacherRequests = () => {
+  const token = localStorage.getItem("access-token");
+
   const { data: users = [], refetch } = useQuery({
     queryKey: ["teacherRequests"],
     queryFn: async () => {
-      const res = await axios.get("http://localhost:3000/users");
+      const res = await axios.get("http://localhost:3000/users", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
       return res.data;
     },
   });
@@ -23,7 +29,7 @@ const TeacherRequests = () => {
         { status },
         {
           headers: {
-            Authorization: `Bearer ${localStorage.getItem("access-token")}`,
+            Authorization: `Bearer ${token}`,
           },
         }
       );

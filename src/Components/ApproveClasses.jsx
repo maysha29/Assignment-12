@@ -3,19 +3,31 @@ import axios from "axios";
 import Swal from "sweetalert2";
 
 const ApproveClasses = () => {
+  const token = localStorage.getItem("access-token");
+
   const { data: classes = [], refetch } = useQuery({
     queryKey: ["allClasses"],
     queryFn: async () => {
-      const res = await axios.get("http://localhost:3000/classes");
+      const res = await axios.get("http://localhost:3000/classes", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
       return res.data;
     },
   });
 
   const handleStatusChange = async (id, newStatus) => {
     try {
-      const res = await axios.patch(`http://localhost:3000/classes/${id}`, {
-        status: newStatus,
-      });
+      const res = await axios.patch(
+        `http://localhost:3000/classes/${id}`,
+        { status: newStatus },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
       if (res.data.modifiedCount > 0) {
         Swal.fire("Updated!", `Class has been ${newStatus}`, "success");

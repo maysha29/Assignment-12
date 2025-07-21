@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Swal from "sweetalert2";
 
-const TeacherRequestForm = () => {
+const TeacherRequestForm = ({ userEmail }) => {  // pass userEmail as prop or get from context
   const [title, setTitle] = useState("");
   const [experience, setExperience] = useState("");
   const [category, setCategory] = useState("");
@@ -9,11 +9,17 @@ const TeacherRequestForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (!userEmail) {
+      Swal.fire("Error", "You must be logged in to submit a request.", "error");
+      return;
+    }
+
     const requestData = {
+      email: userEmail,  // add user email here
       title,
       experience,
       category,
-      status: "pending", // default status
+      status: "pending",
     };
 
     const res = await fetch("http://localhost:3000/teacher-requests", {
@@ -30,6 +36,8 @@ const TeacherRequestForm = () => {
       setTitle("");
       setExperience("");
       setCategory("");
+    } else {
+      Swal.fire("Error", "Failed to submit request.", "error");
     }
   };
 

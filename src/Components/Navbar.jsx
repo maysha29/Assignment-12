@@ -31,7 +31,7 @@ const Navbar = () => {
               <Link to="/" className="hover:text-white">Home</Link>
             </li>
             <li>
-              <Link to="/classes" className="hover:text-white">All Classes</Link>
+              <Link to="/All-classes" className="hover:text-white">All Classes</Link>
             </li>
             <li>
               <Link to="/teach" className="hover:text-white">Teach on EduVerse</Link>

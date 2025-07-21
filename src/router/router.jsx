@@ -13,6 +13,9 @@ import ApproveClasses from "../Components/ApproveClasses";
 import TeacherRequests from "../Components/TeachersRequests";
 import DashLayout from "../layouts/DashLayout"; 
 import Private from "../layouts/Private";
+import TeacherAddClass from "../Components/TeacherAddClass";
+import AllClasses from "../pages/AllClasses";
+import ClassDetails from "../pages/ClassDetails";
 
 export const router = createBrowserRouter([
   {
@@ -33,10 +36,22 @@ export const router = createBrowserRouter([
         element: <SignUp />,
       },
       {
+        path:"All-classes",
+        element:<AllClasses></AllClasses>
+      },
+      {
+        path:"class-details/:id",
+        element:(
+        <Private>
+        <ClassDetails></ClassDetails>
+        </Private>
+        )
+      },
+      {
         path: "dashboard",
         element: (
           <Private>
-            <DashLayout></DashLayout>
+          <DashLayout></DashLayout>
           </Private>
         ),
         children: [
@@ -44,7 +59,7 @@ export const router = createBrowserRouter([
             path: "manage-users",
             element: (
               <AdminRoute>
-                <ManageUsers />
+              <ManageUsers />
               </AdminRoute>
             ),
           },
@@ -52,7 +67,7 @@ export const router = createBrowserRouter([
             path: "approve-classes",
             element: (
               <AdminRoute>
-                <ApproveClasses />
+              <ApproveClasses />
               </AdminRoute>
             ),
           },
@@ -60,10 +75,18 @@ export const router = createBrowserRouter([
             path: "teacher-requests",
             element: (
               <AdminRoute>
-                <TeacherRequests />
+              <TeacherRequests />
               </AdminRoute>
             ),
           },
+          {
+            path:"add-class",
+            element:(
+              <Private>
+              <TeacherAddClass></TeacherAddClass>
+              </Private>
+            )
+          }
         ],
       },
     ],
