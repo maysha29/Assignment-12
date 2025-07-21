@@ -4,31 +4,19 @@ import axios from "axios";
 import { toast } from "react-hot-toast";
 
 const ManageUsers = () => {
-  const token = localStorage.getItem("access-token");
-
+  // Fetch users (no auth)
   const { data: users = [], refetch } = useQuery({
     queryKey: ["users"],
     queryFn: async () => {
-      const res = await axios.get("http://localhost:3000/users", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const res = await axios.get("http://localhost:3000/users");
       return res.data;
     },
   });
 
+  // Make user an admin (no auth)
   const handleMakeAdmin = async (id) => {
     try {
-      await axios.patch(
-        `http://localhost:3000/users/admin/${id}`,
-        {},
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      await axios.patch(`http://localhost:3000/users/admin/${id}`);
       toast.success("User is now admin!");
       refetch();
     } catch (err) {

@@ -1,37 +1,28 @@
-/* eslint-disable no-unused-vars */
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { toast } from "react-hot-toast";
 
 const TeacherRequests = () => {
-  const token = localStorage.getItem("access-token");
-
+  // ✅ Fetch teacher request users
   const { data: users = [], refetch } = useQuery({
     queryKey: ["teacherRequests"],
     queryFn: async () => {
-      const res = await axios.get("http://localhost:3000/users", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const res = await axios.get("http://localhost:3000/users");
       return res.data;
     },
   });
 
+  // ✅ Filter pending teacher requests
   const pendingRequests = users.filter(
     (user) => user.teacherStatus === "pending"
   );
 
+  // ✅ Approve or reject teacher request
   const handleAction = async (id, status) => {
     try {
       const res = await axios.patch(
         `http://localhost:3000/users/teacher/${id}`,
-        { status },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
+        { status }
       );
       if (res.data.modifiedCount > 0) {
         toast.success(`Request ${status}`);
@@ -39,6 +30,7 @@ const TeacherRequests = () => {
       }
     } catch (error) {
       toast.error("Something went wrong");
+      console.error(error);
     }
   };
 

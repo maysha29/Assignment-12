@@ -3,31 +3,21 @@ import axios from "axios";
 import Swal from "sweetalert2";
 
 const ApproveClasses = () => {
-  const token = localStorage.getItem("access-token");
-
+  // ✅ Fetch all classes (no Authorization needed)
   const { data: classes = [], refetch } = useQuery({
     queryKey: ["allClasses"],
     queryFn: async () => {
-      const res = await axios.get("http://localhost:3000/classes", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const res = await axios.get("http://localhost:3000/admin/classes");
       return res.data;
     },
   });
 
+  // ✅ Update class status (no JWT required)
   const handleStatusChange = async (id, newStatus) => {
     try {
-      const res = await axios.patch(
-        `http://localhost:3000/classes/${id}`,
-        { status: newStatus },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const res = await axios.patch(`http://localhost:3000/classes/status/${id}`, {
+        status: newStatus,
+      });
 
       if (res.data.modifiedCount > 0) {
         Swal.fire("Updated!", `Class has been ${newStatus}`, "success");
@@ -47,7 +37,10 @@ const ApproveClasses = () => {
           <div key={cls._id} className="border p-4 rounded shadow-md">
             <h3 className="text-xl font-bold">{cls.title}</h3>
             <p>Instructor: {cls.instructorName}</p>
-            <p>Status: <span className="font-semibold">{cls.status}</span></p>
+            <p>
+              Status:{" "}
+              <span className="font-semibold capitalize">{cls.status}</span>
+            </p>
 
             <div className="mt-2 flex gap-2">
               <button

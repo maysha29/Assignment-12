@@ -17,7 +17,7 @@ const TeacherAddClass = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const response = await fetch("http://localhost:5000/classes", {
+    const response = await fetch("http://localhost:3000/classes", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
