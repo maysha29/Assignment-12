@@ -27,7 +27,7 @@ const AllClasses = () => {
           <p className="text-sm  text-black mb-3">👥 Enrolled: {cls.totalEnrollment || 0}</p>
 
           <Link to={`/class-details/${cls._id}`}>
-            <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+            <button className="bg-[#112A46] text-white px-4 py-2 rounded transition">
               Enroll
             </button>
           </Link>

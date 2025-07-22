@@ -22,7 +22,7 @@ const ClassDetails = () => {
       <p className="text-black">💰 Price: ${cls.price}</p>
       <p className="text-black ">👥 Enrolled:{cls.totalEnrollment || 0}</p>
       {/* Enroll Logic Here */}
-      <button className="mt-4 bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700">Confirm Enroll</button>
+      <button className="mt-4 bg-[#112A46] text-white px-6 py-2 rounded ">Pay</button>
     </div>
   );
 };

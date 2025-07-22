@@ -12,75 +12,30 @@ const LoginPage = () => {
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
-  
-  // JWT Token fetch function
-   const getJWTToken = async (email) => {
-    try {
-      const res = await fetch("http://localhost:3000/jwt", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email }),
-      });
-
-      const data = await res.json();
-
-      if (data.token) {
-        localStorage.setItem("access-token", data.token);
-        console.log("Token saved:", data.token); // Debug
-        return true;
-      } else {
-        return false;
-      }
-    } catch (error) {
-      console.error("JWT Error:", error);
-      return false;
-    }
-  };
-
  const handleLogin = async (e) => {
   e.preventDefault();
   try {
-    const result = await signInWithEmailAndPassword(auth, email, password);
-    const user = result.user;
-
-    const success = await getJWTToken(user.email); // Wait for token
-
-    if (success) {
-      Swal.fire("Success", "Logged in successfully!", "success");
-      navigate("/"); //  Only navigate after token is stored
-    } else {
-      Swal.fire("Error", "Failed to get token", "error");
-    }
+    await signInWithEmailAndPassword(auth, email, password);
+    Swal.fire("Success", "Logged in successfully!", "success");
+    navigate("/"); // ✅ Navigate after successful login
   } catch (error) {
     Swal.fire("Error", error.message, "error");
   }
 };
 
-const handleGoogleLogin = async () => {
-  try {
-    const result = await signInWithPopup(auth, googleProvider);
-    const user = result.user;
-
-    const success = await getJWTToken(user.email); // Wait for token
-    if (success) {
+  const handleGoogleLogin = async () => {
+    try {
+     await signInWithPopup(auth, googleProvider);
       Swal.fire("Success", "Logged in with Google!", "success");
-      navigate("/"); // Navigate only after saving token
-    } else {
-      Swal.fire("Error", "Failed to get token", "error");
+      navigate("/");
+    } catch (error) {
+      Swal.fire("Error", error.message, "error");
     }
-  } catch (error) {
-    Swal.fire("Error", error.message, "error");
-  }
-};
+  };
 
-
-  
   return (
     <div className="min-h-screen flex items-center justify-center px-4 pt-10">
       <div className="w-full max-w-4xl bg-white rounded-3xl shadow-lg flex flex-col md:flex-row overflow-hidden text-[#112A46]">
-        
         {/* Left Side - Illustration */}
         <div className="w-full md:w-1/2 bg-[#b9d3ec] p-6 sm:p-8 flex flex-col justify-center items-center">
           <div className="mb-4 text-center">
