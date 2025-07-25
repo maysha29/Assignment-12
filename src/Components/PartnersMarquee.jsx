@@ -39,7 +39,7 @@ const partners = [
 const PartnersMarquee = () => {
   return (
     <section className="py-12 bg-gray-50 overflow-hidden">
-      <h2 className="text-3xl font-bold text-center mb-6">Our Partners</h2>
+      <h2 className="text-3xl font-bold text-black text-center mb-6">Our Partners</h2>
       <Marquee pauseOnHover={true} gradient={false} speed={40}>
         {partners.map((partner, idx) => (
           <div

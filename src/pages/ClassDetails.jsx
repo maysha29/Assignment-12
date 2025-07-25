@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router";
+import { Link } from "react-router";
 
 const ClassDetails = () => {
   const { id } = useParams();
@@ -22,7 +23,8 @@ const ClassDetails = () => {
       <p className="text-black">💰 Price: ${cls.price}</p>
       <p className="text-black ">👥 Enrolled:{cls.totalEnrollment || 0}</p>
       {/* Enroll Logic Here */}
-      <button className="mt-4 bg-[#112A46] text-white px-6 py-2 rounded ">Pay</button>
+      <Link  to={`/dashboard/payment/${id}`}
+       className="inline-block mt-4 bg-[#112A46] text-white px-6 py-2 rounded">Pay</Link>
     </div>
   );
 };
