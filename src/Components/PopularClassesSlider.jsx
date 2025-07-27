@@ -1,25 +1,27 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import { Navigation } from "swiper/modules";
+import axios from "axios";
+
 import "swiper/css";
 import "swiper/css/navigation";
-import "swiper/css/pagination";
 
-const PopularClassesSlider = ({ popularClasses }) => {
-  // Check if the data is valid before rendering
-  if (!Array.isArray(popularClasses) || popularClasses.length === 0) {
-    return (
-      <div className="text-center text-gray-500 my-10">
-        <h2 className="text-3xl font-bold mb-4">🔥 Popular Classes</h2>
-      </div>
-    );
-  }
+const PopularClassesSlider = () => {
+  const [classes, setClasses] = useState([]);
+
+  useEffect(() => {
+    axios.get("http://localhost:3000/popular-classes").then((res) => {
+      setClasses(res.data);
+    });
+  }, []);
 
   return (
-    <div className="my-10 px-4">
-      <h2 className="text-3xl font-bold text-center mb-6">🔥 Popular Classes</h2>
+    <div className="max-w-6xl mx-auto px-4 py-8">
+      <h2 className="text-3xl font-bold mb-6 text-center">Popular Classes</h2>
+
       <Swiper
-        modules={[Navigation, Pagination, Autoplay]}
+        modules={[Navigation]}
+        navigation
         spaceBetween={20}
         slidesPerView={1}
         breakpoints={{
@@ -27,25 +29,38 @@ const PopularClassesSlider = ({ popularClasses }) => {
           768: { slidesPerView: 2 },
           1024: { slidesPerView: 3 },
         }}
-        navigation
-        pagination={{ clickable: true }}
-        autoplay={{ delay: 4000 }}
+        className="!pb-10"
       >
-        {popularClasses.map((cls, index) => (
-          <SwiperSlide key={index}>
-            <div className="bg-white rounded-2xl shadow-md overflow-hidden p-4">
+        {classes.map((cls) => (
+          <SwiperSlide key={cls._id} className="h-full">
+            <div className="bg-white min-h-[420px] h-full flex flex-col rounded-2xl shadow-md overflow-hidden border hover:shadow-xl transition">
               <img
                 src={cls.image}
                 alt={cls.title}
-                className="w-full h-48 object-cover rounded-xl mb-4"
+                className="h-48 w-full object-cover"
               />
-              <h3 className="text-xl font-semibold">{cls.title}</h3>
-              <p className="text-gray-600 mb-2">{cls.shortDescription}</p>
-              <div className="text-sm flex justify-between items-center">
-                <span>👨‍🏫 {cls.teacher?.name}</span>
-                <span>👥 {cls.totalEnrollment} enrolled</span>
+              <div className="p-4 flex flex-col flex-grow">
+                <h3 className="text-xl text-black font-semibold mb-1">{cls.title}</h3>
+
+                <p className="text-sm text-gray-600 mb-2 line-clamp-3">
+                  {cls.shortDescription || "No description available."}
+                </p>
+
+                <p className="text-gray-800 font-bold mb-1">$ {cls.price}</p>
+
+                <div className="flex items-center gap-2 mt-auto">
+                  <img
+                    src={cls.teacher?.photoURL || "/default-teacher.png"}
+                    alt={cls.teacher?.name || "Teacher"}
+                    className="w-8 h-8 rounded-full"
+                  />
+                  <span className="text-sm">{cls.teacher?.name || "Unknown"}</span>
+                </div>
+
+                <p className="text-sm text-gray-500 mt-1">
+                  Enrolled: {cls.totalEnrollment}
+                </p>
               </div>
-              <p className="mt-2 font-bold text-indigo-600 text-9xl">৳ {cls.price}</p>
             </div>
           </SwiperSlide>
         ))}
