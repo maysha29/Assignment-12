@@ -7,7 +7,7 @@ import useAuth from "../hooks/UseAuth";
 const AdminRoute = ({ children }) => {
   const location = useLocation();
   const { user, loading } = useAuth();
-
+  
   const { data: userInfo, isLoading: userLoading } = useQuery({
     queryKey: ["userInfo", user?.email],
     enabled: !!user?.email,
@@ -22,7 +22,7 @@ const AdminRoute = ({ children }) => {
     return <p className="text-center mt-20 text-xl font-bold">Loading...</p>;
   }
 
-  if (user && userInfo?.role === "admin") 
+  if (user && userInfo.role== "admin") 
   {
     return children;
   }

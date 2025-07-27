@@ -8,19 +8,19 @@ const FeedbackPage = () => {
   const { user } = useAuth();
   const [feedbacks, setFeedbacks] = useState({});
 
-  // ✅ Fetch enrolled classes by user._id
+  // Fetch enrolled classes by user._id
   const {
     data: classes = [],
     isLoading,
-    error,        // ✅ Added
-    refetch       // ✅ Added
+    error,        
+    refetch       
   } = useQuery({
     queryKey: ["enrolledClasses", user._id],
     queryFn: async () => {
       const res = await axios.get(`http://localhost:3000/api/enrollments?id=${user._id}`);
       return res.data;
     },
-    enabled: !!user?._id, // ⛑️ Prevents running query before user is available
+    enabled: !!user?._id, //  Prevents running query before user is available
   });
 
   const handleFeedbackChange = (id, text) => {

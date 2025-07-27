@@ -6,8 +6,8 @@ const MyEnrollClasses = () => {
   const { user } = useAuth();
 
   const { data: classes = [], isLoading, error } = useQuery({
-    enabled: !!user?._id, // waits for user._id to be available
-    queryKey: ["enrolledClasses", user._id],
+    enabled: !!user?._id,
+    queryKey: ["enrolledClasses", user._id], 
     queryFn: async () => {
       const res = await axios.get(`http://localhost:3000/api/enrollments?id=${user._id}`);
       return res.data;

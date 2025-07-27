@@ -76,13 +76,13 @@ const PaymentForm = () => {
       };
 
       const saveRes = await axios.post('http://localhost:3000/payments', paymentData);
-
-     if (saveRes.data.insertedId) {
-  // ✅ Remove focus from CardElement before showing modal
+        console.log(saveRes);
+     if (saveRes.data.result.insertedId) {
+  // Remove focus from CardElement before showing modal
   const card = elements.getElement(CardElement);
-  card.blur(); // this helps avoid the aria-hidden warning
+  card.blur(); 
 
-  // ✅ Use SweetAlert hooks to manage accessibility focus
+  // Use SweetAlert hooks to manage accessibility focus
   Swal.fire({
     title: 'Success',
     text: 'Payment completed!',

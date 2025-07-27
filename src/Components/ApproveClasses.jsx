@@ -3,7 +3,7 @@ import axios from "axios";
 import Swal from "sweetalert2";
 
 const ApproveClasses = () => {
-  // ✅ Fetch all classes (no Authorization needed)
+  // Fetch all classes (no Authorization needed)
   const { data: classes = [], refetch } = useQuery({
     queryKey: ["allClasses"],
     queryFn: async () => {
