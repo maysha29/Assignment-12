@@ -45,7 +45,7 @@ const PopularClassesSlider = ({ popularClasses }) => {
                 <span>👨‍🏫 {cls.teacher?.name}</span>
                 <span>👥 {cls.totalEnrollment} enrolled</span>
               </div>
-              <p className="mt-2 font-bold text-indigo-600">৳ {cls.price}</p>
+              <p className="mt-2 font-bold text-indigo-600 text-9xl">৳ {cls.price}</p>
             </div>
           </SwiperSlide>
         ))}
