@@ -5,6 +5,7 @@ import PartnersMarquee from '../Components/PartnersMarquee';
 import PopularClassesSlider from '../Components/PopularClassesSlider';
 import WhyChooseUs from '../Components/WhyChooseUs';
 import CareerSupport from '../Components/CareerSupport';
+import FeedbackCarousel from '../Student/FeedbackCarousel';
 
 const Home = () => {
     return (
@@ -13,6 +14,7 @@ const Home = () => {
             <PartnersMarquee></PartnersMarquee>
             <PopularClassesSlider></PopularClassesSlider>
             <CareerSupport></CareerSupport>
+            <FeedbackCarousel></FeedbackCarousel>
             <WhyChooseUs></WhyChooseUs>
            <Footer></Footer>
         </div>

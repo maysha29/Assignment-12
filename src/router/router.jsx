@@ -15,7 +15,6 @@ import AllClasses from "../pages/AllClasses";
 import ClassDetails from "../pages/ClassDetails";
 import ClassPayment from "../pages/ClassPayment";
 import MyEnrollClasses from "../Student/MyEnrollClasses";
-import FeedbackPage from "../Student/FeedbackPage";
 
 
 export const router = createBrowserRouter([
@@ -89,22 +88,14 @@ export const router = createBrowserRouter([
             ),
           },
           {
-      path: "student/my-enroll-classes",
-      element: (
-        <Private>
-        <MyEnrollClasses></MyEnrollClasses>
-        </Private>
-      ),
-    },
-     {
-      path: "student/feedback",
-      element: (
-        <Private>
-          <FeedbackPage></FeedbackPage>
-        </Private>
-      ),
-    },
-          {
+            path: "student/my-enroll-classes",
+            element: (
+              <Private>
+                <MyEnrollClasses></MyEnrollClasses>
+              </Private>
+            ),
+          },
+           {
             path: "payment/:id",
             element: (
               <Private>
@@ -112,7 +103,6 @@ export const router = createBrowserRouter([
               </Private>
             ),
           },
-          
         ],
       },
     ],
