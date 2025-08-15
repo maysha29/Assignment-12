@@ -5,7 +5,7 @@ const AllClasses = () => {
   const [classes, setClasses] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/classes?status=approved")
+    fetch("https://edu-server-azure.vercel.app/classes")
       .then(res => res.json())
       .then(data => setClasses(data))
       .catch(err => console.error("Error fetching classes:", err));

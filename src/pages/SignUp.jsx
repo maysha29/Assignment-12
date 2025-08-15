@@ -4,7 +4,7 @@ import Swal from 'sweetalert2';
 import { auth, googleProvider } from '../firebase/firebase.config';
 import { Typewriter } from 'react-simple-typewriter';
 import Lottie from "lottie-react";
-import SignUpLottie from '../assets/lotties/SignUp.json'
+import SignUpLottie from '../assets/lotties/signup.json'
 import { createUserWithEmailAndPassword, updateProfile, signInWithPopup } from 'firebase/auth';
 
 const SignUp = () => {
